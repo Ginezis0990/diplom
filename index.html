@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -14,7 +13,6 @@
 
         body {
             font-family: 'Segoe UI', 'Arial', sans-serif;
-    
             max-width: 1200px;
             margin: 0 auto;
             padding: 20px;
@@ -23,7 +21,6 @@
             position: relative;
         }
 
-        /* Анимированный фон */
         .animated-bg {
             position: fixed;
             top: 0;
@@ -42,7 +39,6 @@
             100% { background-position: 0% 50%; }
         }
 
-        /* Параллакс-слой */
         .parallax-overlay {
             position: fixed;
             top: 0;
@@ -217,7 +213,6 @@
             box-shadow: 0 6px 14px rgba(37, 99, 235, 0.4);
         }
 
-        /* Анимация для списка */
         .list-item {
             opacity: 0;
             transform: translateX(-20px);
@@ -231,14 +226,8 @@
         .list-item:nth-child(4) { animation-delay: 0.7s; }
 
         @keyframes slideInRight {
-            from {
-                opacity: 0;
-                transform: translateX(-20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
         }
 
         .button {
@@ -312,9 +301,7 @@
             Сравни плюсы и минусы и выбирай подходящий сервис.
         </p>
 
-        <!-- Сетка карточек с плюсами и минусами -->
         <div class="cards-grid">
-            <!-- CodePen карточка -->
             <div class="platform-card" style="animation-delay: 0.1s;">
                 <div class="card-header">
                     <span class="icon">🖌️</span>
@@ -338,7 +325,6 @@
                 </div>
             </div>
 
-            <!-- GitHub карточка -->
             <div class="platform-card" style="animation-delay: 0.2s;">
                 <div class="card-header">
                     <span class="icon">🐙</span>
@@ -362,7 +348,6 @@
                 </div>
             </div>
 
-            <!-- Figma карточка -->
             <div class="platform-card" style="animation-delay: 0.3s;">
                 <div class="card-header">
                     <span class="icon">🎨</span>
@@ -382,11 +367,10 @@
                         <li>Сложная навигация для новичков в дизайне</li>
                         <li>Ограниченное количество проектов в бесплатной версии</li>
                     </div>
-                    <a href="https://figma.com" target="_blank" class="visit-link">🌐 Перейти на Figma →</a>
+                    <a href="https://www.figma.com/design/fGH7Gqk2OoBVF0ZJ1w9xCC/Untitled?node-id=0-1&t=wN34BDL5SE7lOmls-1" target="_blank" rel="noopener noreferrer" class="visit-link">🌐 Перейти на Figma →</a>
                 </div>
             </div>
 
-            <!-- StackBlitz карточка -->
             <div class="platform-card" style="animation-delay: 0.4s;">
                 <div class="card-header">
                     <span class="icon">⚡</span>
@@ -411,9 +395,6 @@
             </div>
         </div>
 
-       
-
-        <!-- Кнопки перехода на вторую страницу (имитация мультипейджа) + внешние ссылки -->
         <div style="display: flex; flex-wrap: wrap; gap: 15px; align-items: center;">
             <a href="page2.html" class="button">📄 Перейти на вторую страницу </a>
             <a href="#" class="button" id="showThanksBtn" style="background: linear-gradient(135deg, #0891b2, #4f46e5);">🎉 </a>
@@ -426,7 +407,6 @@
     </div>
 
     <script>
-        // Плавный параллакс для фона
         document.addEventListener('mousemove', function(e) {
             const bg = document.querySelector('.animated-bg');
             const overlay = document.querySelector('.parallax-overlay');
@@ -436,10 +416,8 @@
             if(overlay) overlay.style.transform = `translate(${x * 12}px, ${y * 12}px)`;
         });
 
-        // Анимация при скролле для элементов списка и bounce-in (на случай, если observer донастроит)
         document.addEventListener('DOMContentLoaded', function() {
             const animatedElements = document.querySelectorAll('.list-item, .platform-card, .bounce-in, .section-title');
-            
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
@@ -451,17 +429,8 @@
                     }
                 });
             }, { threshold: 0.1, rootMargin: "0px 0px -10px 0px" });
-            
-            animatedElements.forEach(el => {
-                if(el.classList.contains('platform-card')) {
-                    // уже получили свою анимацию
-                    observer.observe(el);
-                } else {
-                    observer.observe(el);
-                }
-            });
+            animatedElements.forEach(el => observer.observe(el));
 
-            // кнопка с полезным советом
             const thanksBtn = document.getElementById('showThanksBtn');
             if(thanksBtn) {
                 thanksBtn.addEventListener('click', (e) => {
@@ -488,7 +457,6 @@
                 });
             }
 
-            // Эффект ripple на кнопках (опционально)
             const buttons = document.querySelectorAll('.button');
             buttons.forEach(btn => {
                 btn.addEventListener('click', (e) => {
@@ -515,16 +483,8 @@
             });
         });
 
-        // дополнительная анимация ripple (глобальный стиль)
         const styleSheet = document.createElement("style");
-        styleSheet.textContent = `
-            @keyframes rippleEffect {
-                to {
-                    transform: scale(20);
-                    opacity: 0;
-                }
-            }
-        `;
+        styleSheet.textContent = `@keyframes rippleEffect { to { transform: scale(20); opacity: 0; } }`;
         document.head.appendChild(styleSheet);
     </script>
 </body>
