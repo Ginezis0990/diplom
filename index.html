@@ -3,34 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Платформы для программистов | Обзор сервисов</title>
+    <title>Платформы для программистов | Новогодний обзор</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: 'Segoe UI', 'Arial', sans-serif;
             max-width: 1200px;
             margin: 0 auto;
             padding: 20px;
-            background-color: #f0f8ff;
+            background: #0a0e27;
             overflow-x: hidden;
             position: relative;
+            min-height: 100vh;
         }
 
         .animated-bg {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -2;
-            background: linear-gradient(-45deg, #0f172a, #1e1b4b, #0c4a6e, #1e3a8a);
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -2;
+            background: linear-gradient(135deg, #0a0e27 0%, #151b3d 30%, #1a1f4e 60%, #0f1433 100%);
             background-size: 400% 400%;
-            animation: gradient 15s ease infinite;
+            animation: gradient 18s ease infinite;
         }
 
         @keyframes gradient {
@@ -40,40 +32,79 @@
         }
 
         .parallax-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            opacity: 0.15;
-            pointer-events: none;
-            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="white"/><circle cx="80" cy="40" r="1.5" fill="white"/><circle cx="45" cy="85" r="2.5" fill="white"/><circle cx="70" cy="10" r="1" fill="white"/><circle cx="10" cy="70" r="1.8" fill="white"/></svg>');
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
+            opacity: 0.25; pointer-events: none;
+            background-image:
+                radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+                radial-gradient(1.5px 1.5px at 80px 70px, #fff, transparent),
+                radial-gradient(2.5px 2.5px at 150px 20px, #ffeaa7, transparent),
+                radial-gradient(1px 1px at 40px 120px, #fff, transparent),
+                radial-gradient(2px 2px at 200px 90px, #dfe6e9, transparent);
             background-repeat: repeat;
-            background-size: 60px;
+            background-size: 250px 180px;
+        }
+
+        .ny-garland {
+            position: fixed; top: 0; left: 0; width: 100%; height: 44px;
+            pointer-events: none; z-index: 9999;
+        }
+
+        .ny-garland::before {
+            content: ""; position: absolute; inset: 0;
+            background:
+                radial-gradient(circle, #ff4757 0 6px, transparent 7px) 8% 60%,
+                radial-gradient(circle, #ffd32a 0 6px, transparent 7px) 22% 40%,
+                radial-gradient(circle, #7bed9f 0 6px, transparent 7px) 36% 60%,
+                radial-gradient(circle, #70a1ff 0 6px, transparent 7px) 50% 40%,
+                radial-gradient(circle, #ff6b81 0 6px, transparent 7px) 64% 60%,
+                radial-gradient(circle, #ffd32a 0 6px, transparent 7px) 78% 40%,
+                radial-gradient(circle, #7bed9f 0 6px, transparent 7px) 92% 60%;
+            background-size: 140px 44px;
+            background-repeat: repeat-x;
+            animation: garlandBlink 1.4s linear infinite;
+        }
+
+        @keyframes garlandBlink {
+            0% { opacity: 0.35; filter: brightness(0.7); }
+            25% { opacity: 1; filter: brightness(1.8); }
+            50% { opacity: 0.45; filter: brightness(0.9); }
+            75% { opacity: 1; filter: brightness(1.9); }
+            100% { opacity: 0.35; filter: brightness(0.7); }
+        }
+
+        .snow-container {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 9998; overflow: hidden;
+        }
+
+        .snowflake {
+            position: absolute; top: -10px; color: #fff;
+            opacity: 0.8; animation: fall linear infinite;
+            text-shadow: 0 0 6px rgba(255,255,255,0.6);
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0.9; }
+            100% { transform: translateY(110vh) translateX(40px) rotate(360deg); opacity: 0.3; }
         }
 
         .content {
-            background-color: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(2px);
-            padding: 30px;
-            border-radius: 28px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            background: rgba(15, 20, 50, 0.82);
+            backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+            padding: 32px; border-radius: 32px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,215,0,0.15), inset 0 1px 0 rgba(255,255,255,0.08);
             animation: fadeIn 1s ease-out;
-            border: 1px solid rgba(255,255,255,0.3);
+            border: 1px solid rgba(255,215,0,0.2);
+            margin-top: 20px;
         }
 
         h1 {
-            color: #0f172a;
-            text-align: center;
-            font-size: 2.2rem;
-            margin-bottom: 10px;
-            text-shadow: 2px 2px 8px rgba(0,0,0,0.05);
+            color: #ffeaa7; text-align: center; font-size: 2.3rem; margin-bottom: 8px;
+            text-shadow: 0 0 20px rgba(255,215,0,0.4), 0 0 40px rgba(255,215,0,0.15);
+            letter-spacing: 1px;
         }
 
-        .floating {
-            animation: floating 3s ease-in-out infinite;
-        }
+        .floating { animation: floating 3.5s ease-in-out infinite; }
 
         @keyframes floating {
             0% { transform: translateY(0px); }
@@ -82,185 +113,166 @@
         }
 
         .typing-text {
-            overflow: hidden;
-            border-right: 2px solid #2563eb;
-            white-space: nowrap;
-            margin: 15px auto 25px auto;
+            overflow: hidden; border-right: 2px solid #ffd32a; white-space: nowrap;
+            margin: 12px auto 22px auto;
             animation: typing 3s steps(30, end), blink-caret 0.75s step-end infinite;
-            font-size: 1.3rem;
-            text-align: center;
-            color: #1e293b;
-            font-weight: 500;
+            font-size: 1.25rem; text-align: center; color: #dfe6e9;
+            font-weight: 500; letter-spacing: 2px;
         }
 
-        @keyframes typing {
-            from { width: 0; }
-            to { width: 100%; }
+        @keyframes typing { from { width: 0; } to { width: 100%; } }
+        @keyframes blink-caret { from, to { border-color: transparent; } 50% { border-color: #ffd32a; } }
+
+        .intro-text {
+            text-align: center; font-size: 1.05rem; margin-bottom: 18px;
+            color: #b2bec3; line-height: 1.6;
         }
 
-        @keyframes blink-caret {
-            from, to { border-color: transparent; }
-            50% { border-color: #2563eb; }
-        }
+        .intro-text .highlight { color: #ffeaa7; font-weight: 600; }
 
         .section-title {
-            font-size: 1.8rem;
-            margin: 30px 0 20px 0;
-            padding-bottom: 10px;
-            border-bottom: 3px solid #2563eb;
-            display: inline-block;
-            animation: slideInRight 0.6s ease-out;
+            font-size: 1.7rem; margin: 35px 0 22px 0; padding-bottom: 12px;
+            border-bottom: 3px solid #ffd32a; display: inline-block;
+            color: #ffeaa7; text-shadow: 0 0 12px rgba(255,215,0,0.3);
         }
 
         .cards-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
-            margin: 30px 0;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 26px; margin: 28px 0;
         }
 
         .platform-card {
-            background: white;
-            border-radius: 20px;
-            overflow: hidden;
-            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
-            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
-            opacity: 0;
-            transform: translateY(30px);
-            animation: cardReveal 0.6s forwards;
-            border: 1px solid rgba(37, 99, 235, 0.2);
+            background: rgba(25, 32, 70, 0.88);
+            border-radius: 22px; overflow: hidden;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,215,0,0.12);
+            transition: all 0.45s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            opacity: 0; transform: translateY(30px);
+            animation: cardReveal 0.65s forwards;
+            border: 1px solid rgba(255,215,0,0.15);
+            position: relative;
+        }
+
+        .platform-card::before {
+            content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, transparent, #ffd32a, #ff4757, #70a1ff, transparent);
+            opacity: 0.7;
         }
 
         .platform-card:hover {
             transform: translateY(-8px) scale(1.02);
-            box-shadow: 0 25px 40px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 28px 48px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,215,0,0.35), 0 0 30px rgba(255,215,0,0.1);
+            border-color: rgba(255,215,0,0.35);
         }
 
-        @keyframes cardReveal {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
+        @keyframes cardReveal { to { opacity: 1; transform: translateY(0); } }
 
         .card-header {
-            padding: 20px 20px 10px 20px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            border-bottom: 2px solid #eef2ff;
+            padding: 20px 20px 12px 20px;
+            display: flex; align-items: center; gap: 14px;
+            border-bottom: 2px solid rgba(255,215,0,0.12);
         }
 
         .card-header h3 {
-            font-size: 1.7rem;
-            font-weight: 700;
-            margin: 0;
+            font-size: 1.65rem; font-weight: 700; margin: 0;
+            color: #ffeaa7; text-shadow: 0 0 10px rgba(255,215,0,0.2);
         }
 
-        .icon {
-            font-size: 2.2rem;
-        }
+        .icon { font-size: 2.2rem; filter: drop-shadow(0 0 8px rgba(255,215,0,0.3)); }
 
-        .card-body {
-            padding: 20px;
-        }
+        .card-body { padding: 20px; }
 
-        .pros, .cons {
-            margin: 12px 0;
-            padding-left: 20px;
-        }
+        .pros, .cons { margin: 12px 0; padding-left: 20px; }
+        .pros li, .cons li { margin: 9px 0; line-height: 1.5; font-size: 0.95rem; }
+        .pros li { color: #7bed9f; list-style-type: '✅ '; }
+        .cons li { color: #ff6b81; list-style-type: '❌ '; }
 
-        .pros li, .cons li {
-            margin: 8px 0;
-            line-height: 1.4;
-        }
-
-        .pros li {
-            color: #065f46;
-            list-style-type: '✅ ';
-        }
-
-        .cons li {
-            color: #991b1b;
-            list-style-type: '❌ ';
-        }
-
-        .pros-title, .cons-title {
-            font-weight: bold;
-            font-size: 1.1rem;
-            margin-bottom: 8px;
-        }
-
-        .pros-title { color: #047857; }
-        .cons-title { color: #dc2626; }
+        .pros-title, .cons-title { font-weight: bold; font-size: 1.1rem; margin-bottom: 8px; }
+        .pros-title { color: #7bed9f; }
+        .cons-title { color: #ff6b81; }
 
         .visit-link {
-            display: inline-block;
-            margin-top: 15px;
-            background: #2563eb;
-            color: white;
-            padding: 8px 18px;
-            border-radius: 40px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s;
-            font-size: 0.9rem;
+            display: inline-block; margin-top: 16px;
+            background: linear-gradient(135deg, #ffd32a, #ff9f1a);
+            color: #0a0e27; padding: 9px 20px; border-radius: 40px;
+            text-decoration: none; font-weight: 700; transition: all 0.3s;
+            font-size: 0.9rem; box-shadow: 0 4px 15px rgba(255,211,42,0.3);
         }
 
         .visit-link:hover {
-            background: #1d4ed8;
-            transform: translateX(5px);
-            box-shadow: 0 6px 14px rgba(37, 99, 235, 0.4);
+            background: linear-gradient(135deg, #ffeaa7, #ffd32a);
+            transform: translateX(6px);
+            box-shadow: 0 8px 22px rgba(255,211,42,0.5);
         }
 
-        .list-item {
-            opacity: 0;
-            transform: translateX(-20px);
-            animation: slideInRight 0.5s forwards;
-            margin: 8px 0;
+        /* Blender-карточка */
+        .blender-card {
+            border: 1px solid rgba(255,107,129,0.35);
+            background: linear-gradient(145deg, rgba(35,40,85,0.92), rgba(25,30,65,0.95));
         }
-
-        .list-item:nth-child(1) { animation-delay: 0.1s; }
-        .list-item:nth-child(2) { animation-delay: 0.3s; }
-        .list-item:nth-child(3) { animation-delay: 0.5s; }
-        .list-item:nth-child(4) { animation-delay: 0.7s; }
-
-        @keyframes slideInRight {
-            from { opacity: 0; transform: translateX(-20px); }
-            to { opacity: 1; transform: translateX(0); }
+        .blender-card::before {
+            background: linear-gradient(90deg, transparent, #ff6b81, #ffd32a, #ff6b81, transparent);
         }
+        .blender-card .card-header h3 { color: #ff9f1a; text-shadow: 0 0 14px rgba(255,159,26,0.35); }
+
+        .blender-images {
+            display: flex; gap: 12px; align-items: center;
+            margin: 15px 0; padding: 12px;
+            background: rgba(0,0,0,0.25); border-radius: 14px;
+            border: 1px solid rgba(255,215,0,0.1);
+        }
+        .blender-images img { border-radius: 10px; object-fit: contain; background: rgba(255,255,255,0.06); padding: 8px; }
+        .blender-logo-img { width: 64px; height: 64px; }
+        .blender-screenshot-img { width: 140px; height: 90px; object-fit: cover; border: 1px solid rgba(255,215,0,0.2); }
+        .blender-images .img-caption { font-size: 0.75rem; color: #b2bec3; text-align: center; margin-top: 4px; }
+
+        /* Roblox Studio карточка */
+        .roblox-card {
+            border: 1px solid rgba(0,162,255,0.35);
+            background: linear-gradient(145deg, rgba(30,38,80,0.92), rgba(20,28,60,0.95));
+        }
+        .roblox-card::before {
+            background: linear-gradient(90deg, transparent, #00a2ff, #ffd32a, #00a2ff, transparent);
+        }
+        .roblox-card .card-header h3 { color: #00a2ff; text-shadow: 0 0 14px rgba(0,162,255,0.35); }
+
+        .roblox-images {
+            display: flex; gap: 12px; align-items: center;
+            margin: 15px 0; padding: 12px;
+            background: rgba(0,0,0,0.25); border-radius: 14px;
+            border: 1px solid rgba(0,162,255,0.15);
+        }
+        .roblox-images img { border-radius: 10px; object-fit: contain; background: rgba(255,255,255,0.06); padding: 8px; }
+        .roblox-logo-img { width: 64px; height: 64px; }
+        .roblox-screenshot-img { width: 140px; height: 90px; object-fit: cover; border: 1px solid rgba(0,162,255,0.2); }
+        .roblox-images .img-caption { font-size: 0.75rem; color: #b2bec3; text-align: center; margin-top: 4px; }
 
         .button {
             display: inline-block;
-            background: linear-gradient(135deg, #2563eb, #7c3aed);
-            color: white;
-            padding: 12px 28px;
-            text-decoration: none;
-            border-radius: 50px;
-            font-weight: bold;
-            margin: 25px 10px 10px 0;
-            transition: all 0.3s;
-            position: relative;
-            overflow: hidden;
-            border: none;
-            cursor: pointer;
-            font-size: 1rem;
+            background: linear-gradient(135deg, #ffd32a, #ff9f1a);
+            color: #0a0e27; padding: 13px 30px; text-decoration: none;
+            border-radius: 50px; font-weight: 700; margin: 25px 10px 10px 0;
+            transition: all 0.3s; position: relative; overflow: hidden;
+            border: none; cursor: pointer; font-size: 1rem;
+            box-shadow: 0 6px 20px rgba(255,211,42,0.3);
         }
 
         .button:hover {
             transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
-            background: linear-gradient(135deg, #1d4ed8, #6d28d9);
+            box-shadow: 0 12px 28px rgba(255,211,42,0.5);
+            background: linear-gradient(135deg, #ffeaa7, #ffd32a);
+        }
+        .button:active { transform: translateY(-1px); }
+
+        .button-secondary {
+            background: linear-gradient(135deg, #70a1ff, #7c3aed);
+            color: #fff; box-shadow: 0 6px 20px rgba(112,161,255,0.3);
+        }
+        .button-secondary:hover {
+            background: linear-gradient(135deg, #8ab4ff, #8b5cf6);
+            box-shadow: 0 12px 28px rgba(112,161,255,0.5);
         }
 
-        .button:active {
-            transform: translateY(-1px);
-        }
-
-        .bounce-in {
-            animation: bounceIn 0.8s;
-            display: inline-block;
-        }
+        .bounce-in { animation: bounceIn 0.8s; display: inline-block; }
 
         @keyframes bounceIn {
             0% { transform: scale(0.3); opacity: 0; }
@@ -269,39 +281,40 @@
         }
 
         .footer-thanks {
-            text-align: center;
-            margin-top: 40px;
-            padding-top: 20px;
-            border-top: 1px dashed #cbd5e1;
-            font-size: 1.1rem;
+            text-align: center; margin-top: 42px; padding-top: 22px;
+            border-top: 1px dashed rgba(255,215,0,0.25);
+            font-size: 1.05rem; color: #dfe6e9;
         }
+        .footer-thanks strong { color: #ffeaa7; }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 
         @media (max-width: 720px) {
             .content { padding: 18px; }
-            h1 { font-size: 1.7rem; }
-            .typing-text { font-size: 1rem; white-space: normal; border-right: none; animation: none; text-align: center; }
+            h1 { font-size: 1.6rem; }
+            .typing-text { font-size: 0.9rem; white-space: normal; border-right: none; animation: none; text-align: center; }
+            .blender-images, .roblox-images { flex-direction: column; }
+            .blender-screenshot-img, .roblox-screenshot-img { width: 100%; height: auto; }
         }
     </style>
 </head>
 <body>
     <div class="animated-bg"></div>
     <div class="parallax-overlay"></div>
+    <div class="ny-garland"></div>
+    <div class="snow-container" id="snowContainer"></div>
 
     <div class="content">
-        <h1 class="floating">💻 дипломная работа Белова Артема</h1>
-        <div class="typing-text">CodePen · GitHub · Figma · StackBlitz</div>
+        <h1 class="floating">🎄 дипломная работа Белова Артема 🎄</h1>
+        <div class="typing-text">CodePen · GitHub · Figma · StackBlitz · Blender · Roblox Studio</div>
 
-        <p style="text-align: center; font-size: 1.05rem; margin-bottom: 15px;">
-            🌟 Лучшие инструменты для разработки, дизайна и совместной работы. 
+        <p class="intro-text">
+            🌟 <span class="highlight">Новогодний обзор</span> лучших инструментов для разработки, дизайна и 3D.
             Сравни плюсы и минусы и выбирай подходящий сервис.
         </p>
 
         <div class="cards-grid">
+            <!-- CodePen -->
             <div class="platform-card" style="animation-delay: 0.1s;">
                 <div class="card-header">
                     <span class="icon">🖌️</span>
@@ -325,6 +338,7 @@
                 </div>
             </div>
 
+            <!-- GitHub -->
             <div class="platform-card" style="animation-delay: 0.2s;">
                 <div class="card-header">
                     <span class="icon">🐙</span>
@@ -348,6 +362,7 @@
                 </div>
             </div>
 
+            <!-- Figma -->
             <div class="platform-card" style="animation-delay: 0.3s;">
                 <div class="card-header">
                     <span class="icon">🎨</span>
@@ -367,10 +382,11 @@
                         <li>Сложная навигация для новичков в дизайне</li>
                         <li>Ограниченное количество проектов в бесплатной версии</li>
                     </div>
-                    <a href="https://www.figma.com/design/fGH7Gqk2OoBVF0ZJ1w9xCC/Untitled?node-id=0-1&t=wN34BDL5SE7lOmls-1" target="_blank" rel="noopener noreferrer" class="visit-link">🌐 Перейти на Figma →</a>
+                    <a href="https://figma.com" target="_blank" class="visit-link">🌐 Перейти на Figma →</a>
                 </div>
             </div>
 
+            <!-- StackBlitz -->
             <div class="platform-card" style="animation-delay: 0.4s;">
                 <div class="card-header">
                     <span class="icon">⚡</span>
@@ -393,88 +409,188 @@
                     <a href="https://stackblitz.com" target="_blank" class="visit-link">🌐 Перейти на StackBlitz →</a>
                 </div>
             </div>
+
+            <!-- Blender -->
+            <div class="platform-card blender-card" style="animation-delay: 0.5s;">
+                <div class="card-header">
+                    <span class="icon">🧊</span>
+                    <h3>Blender</h3>
+                </div>
+                <div class="card-body">
+                    <div class="blender-images">
+                        <div>
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/0/0c/Blender_logo_no_text.svg"
+                                 alt="Blender Logo" class="blender-logo-img"
+                                 onerror="this.style.display='none'">
+                            <div class="img-caption">Логотип</div>
+                        </div>
+                        <div>
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Blender_3.0_interface.png/640px-Blender_3.0_interface.png"
+                                 alt="Blender Interface" class="blender-screenshot-img"
+                                 onerror="this.src='https://via.placeholder.com/140x90/1a1f4e/ffd32a?text=Blender+UI'">
+                            <div class="img-caption">Интерфейс</div>
+                        </div>
+                    </div>
+                    <div class="pros">
+                        <div class="pros-title">✅ Плюсы:</div>
+                        <li>Полностью бесплатный и открытый исходный код (GPL) — без коммерческих ограничений</li>
+                        <li>Полный цикл 3D-производства в одном пакете: моделирование, анимация, рендеринг (Cycles/EEVEE), скульптинг</li>
+                        <li>Огромное сообщество, тысячи туториалов и бесплатных аддонов</li>
+                        <li>Кроссплатформенность (Windows, macOS, Linux) и работа даже на скромных ПК</li>
+                        <li>Гибкий интерфейс и поддержка Python для автоматизации</li>
+                    </div>
+                    <div class="cons">
+                        <div class="cons-title">❌ Минусы:</div>
+                        <li>Высокий порог входа: сложный интерфейс для новичков, многие инструменты неочевидны</li>
+                        <li>Интеграция в традиционные AAA-пайплайны всё ещё частичная</li>
+                        <li>Меньше прямой совместимости с некоторыми проприетарными форматами</li>
+                        <li>Совместная работа над проектами развита слабее, чем в проприетарных аналогах</li>
+                        <li>При очень большом количестве полигонов может быть менее удобен, чем специализированные инструменты</li>
+                    </div>
+                    <a href="https://www.blender.org" target="_blank" class="visit-link">🌐 Перейти на Blender →</a>
+                </div>
+            </div>
+
+            <!-- ===== ROBLOX STUDIO (НОВАЯ КАРТОЧКА) ===== -->
+            <div class="platform-card roblox-card" style="animation-delay: 0.6s;">
+                <div class="card-header">
+                    <span class="icon">🎮</span>
+                    <h3>Roblox Studio</h3>
+                </div>
+                <div class="card-body">
+                    <div class="roblox-images">
+                        <div>
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/RobloxStudioLogo2025.png/225px-RobloxStudioLogo2025.png"
+                                 alt="Roblox Studio Logo" class="roblox-logo-img"
+                                 onerror="this.style.display='none'">
+                            <div class="img-caption">Логотип</div>
+                        </div>
+                        <div>
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Roblox_Studio_screenshot.png/640px-Roblox_Studio_screenshot.png"
+                                 alt="Roblox Studio Interface" class="roblox-screenshot-img"
+                                 onerror="this.src='https://via.placeholder.com/140x90/1a1f4e/00a2ff?text=Roblox+Studio'">
+                            <div class="img-caption">Интерфейс</div>
+                        </div>
+                    </div>
+
+                    <div class="pros">
+                        <div class="pros-title">✅ Плюсы:</div>
+                        <li>Полностью бесплатная среда разработки — доступна на Windows и macOS [citation:2][citation:15]</li>
+                        <li>Низкий порог входа: можно начать с готового мира и простых механик, а код добавлять постепенно [citation:1]</li>
+                        <li>Язык Luau (упрощённый Lua) — один из самых простых для первого знакомства с программированием [citation:1][citation:14][citation:15]</li>
+                        <li>Публикация в экосистеме Roblox с доступом к сотням миллионов игроков на консолях, ПК и мобильных [citation:2]</li>
+                        <li>Мультиплеер и социальные механики встроены в платформу изначально [citation:1]</li>
+                        <li>Облачное автосохранение и версионирование проектов [citation:9]</li>
+                    </div>
+                    <div class="cons">
+                        <div class="cons-title">❌ Минусы:</div>
+                        <li>Свобода творчества ограничена рамками Roblox и правилами публикации — нельзя собрать игру для других платформ [citation:1]</li>
+                        <li>Качество контента неравномерное: среди пользовательских игр встречаются слабые проекты и мошенники [citation:14]</li>
+                        <li>Платформа ориентирована на детей и молодёжь — существуют риски кибербуллинга, груминга и чрезмерного экранного времени [citation:10][citation:15]</li>
+                        <li>Создавать игры можно только на компьютере (Windows/macOS), мобильной версии Studio нет [citation:14][citation:15]</li>
+                        <li>Проекты живут только внутри экосистемы Roblox — перенос в другую среду невозможен [citation:1]</li>
+                    </div>
+                    <a href="https://create.roblox.com/studio" target="_blank" class="visit-link">🌐 Перейти на Roblox Studio →</a>
+                </div>
+            </div>
         </div>
 
         <div style="display: flex; flex-wrap: wrap; gap: 15px; align-items: center;">
-            <a href="page2.html" class="button">📄 Перейти на вторую страницу </a>
-            <a href="#" class="button" id="showThanksBtn" style="background: linear-gradient(135deg, #0891b2, #4f46e5);">🎉 </a>
+            <a href="page2.html" class="button">📄 Перейти на вторую страницу</a>
+            <a href="#" class="button button-secondary" id="showThanksBtn">🎉 Совет от профи</a>
         </div>
 
         <div class="footer-thanks">
             <p class="bounce-in"><strong>✨ Спасибо за внимание! Выбирай инструмент под свои задачи ✨</strong></p>
-            <p style="font-size: 0.85rem; margin-top: 15px;">⭐ CodePen — для быстрых прототипов, GitHub — для кода и команды, Figma — для дизайна, StackBlitz — для полноценных веб-приложений.</p>
+            <p style="font-size: 0.85rem; margin-top: 15px; color: #b2bec3;">
+                ⭐ CodePen — для быстрых прототипов, GitHub — для кода и команды, Figma — для дизайна,
+                StackBlitz — для полноценных веб-приложений, Blender — для 3D и анимации,
+                Roblox Studio — для игр в экосистеме Roblox.
+            </p>
         </div>
     </div>
 
     <script>
+        // Снегопад
+        (function() {
+            const container = document.getElementById('snowContainer');
+            const snowflakeCount = 60;
+            const symbols = ['❄', '❅', '❆', '•', '✦'];
+            for (let i = 0; i < snowflakeCount; i++) {
+                const flake = document.createElement('div');
+                flake.className = 'snowflake';
+                flake.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                flake.style.left = Math.random() * 100 + '%';
+                flake.style.fontSize = (0.6 + Math.random() * 1.4) + 'em';
+                flake.style.animationDuration = (6 + Math.random() * 10) + 's';
+                flake.style.animationDelay = Math.random() * 8 + 's';
+                flake.style.opacity = 0.4 + Math.random() * 0.5;
+                container.appendChild(flake);
+            }
+        })();
+
+        // Параллакс
         document.addEventListener('mousemove', function(e) {
             const bg = document.querySelector('.animated-bg');
             const overlay = document.querySelector('.parallax-overlay');
             const x = e.clientX / window.innerWidth;
             const y = e.clientY / window.innerHeight;
-            if(bg) bg.style.transform = `translate(${x * 8}px, ${y * 8}px)`;
-            if(overlay) overlay.style.transform = `translate(${x * 12}px, ${y * 12}px)`;
+            if(bg) bg.style.transform = `translate(${x * 6}px, ${y * 6}px)`;
+            if(overlay) overlay.style.transform = `translate(${x * 10}px, ${y * 10}px)`;
         });
 
+        // Кнопка "Совет"
         document.addEventListener('DOMContentLoaded', function() {
-            const animatedElements = document.querySelectorAll('.list-item, .platform-card, .bounce-in, .section-title');
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.style.animationPlayState = 'running';
-                        if(entry.target.classList.contains('platform-card')) {
-                            entry.target.style.opacity = '1';
-                            entry.target.style.transform = 'translateY(0)';
-                        }
-                    }
-                });
-            }, { threshold: 0.1, rootMargin: "0px 0px -10px 0px" });
-            animatedElements.forEach(el => observer.observe(el));
-
             const thanksBtn = document.getElementById('showThanksBtn');
             if(thanksBtn) {
                 thanksBtn.addEventListener('click', (e) => {
                     e.preventDefault();
-                    const adviceBox = document.createElement('div');
-                    adviceBox.className = 'platform-card';
-                    adviceBox.style.padding = '16px';
-                    adviceBox.style.marginTop = '20px';
-                    adviceBox.style.backgroundColor = '#fef9e3';
-                    adviceBox.style.borderLeft = '5px solid #f59e0b';
-                    adviceBox.innerHTML = `
-                        <strong>💡 Совет от профи:</strong><br>
-                        Используй <b>StackBlitz</b> для тестирования фреймворков, <b>CodePen</b> для маленьких сниппетов, 
-                        храни код на <b>GitHub</b>, а дизайн делай в <b>Figma</b> — идеальный стек современного разработчика!
-                        <br><br>
-                        <button id="closeAdvice" style="background:#ef4444; color:white; border:none; border-radius:40px; padding:6px 14px; cursor:pointer;">Закрыть</button>
-                    `;
                     const existing = document.querySelector('.dynamic-advice');
                     if(existing) existing.remove();
-                    adviceBox.classList.add('dynamic-advice');
+
+                    const adviceBox = document.createElement('div');
+                    adviceBox.className = 'platform-card dynamic-advice';
+                    adviceBox.style.cssText = `
+                        padding: 20px; margin-top: 22px;
+                        background: rgba(25, 32, 70, 0.92);
+                        border-left: 5px solid #ffd32a;
+                        border-radius: 18px; color: #dfe6e9; line-height: 1.7;
+                    `;
+                    adviceBox.innerHTML = `
+                        <strong style="color:#ffeaa7;">💡 Совет от профи:</strong><br>
+                        Используй <b style="color:#7bed9f;">StackBlitz</b> для тестирования фреймворков,
+                        <b style="color:#7bed9f;">CodePen</b> для маленьких сниппетов,
+                        храни код на <b style="color:#7bed9f;">GitHub</b>,
+                        дизайн делай в <b style="color:#7bed9f;">Figma</b>,
+                        3D и анимацию — в <b style="color:#ff9f1a;">Blender</b>,
+                        а игры для Roblox — в <b style="color:#00a2ff;">Roblox Studio</b>.
+                        Идеальный стек современного разработчика!
+                        <br><br>
+                        <button id="closeAdvice" style="background:#ff4757; color:#fff; border:none; border-radius:40px; padding:8px 18px; cursor:pointer; font-weight:600;">
+                            Закрыть
+                        </button>
+                    `;
                     const footer = document.querySelector('.footer-thanks');
                     footer.parentNode.insertBefore(adviceBox, footer);
                     document.getElementById('closeAdvice')?.addEventListener('click', () => adviceBox.remove());
                 });
             }
 
+            // Ripple
             const buttons = document.querySelectorAll('.button');
             buttons.forEach(btn => {
                 btn.addEventListener('click', (e) => {
                     if(btn.id === 'showThanksBtn') return;
                     const ripple = document.createElement('span');
-                    ripple.style.position = 'absolute';
-                    ripple.style.backgroundColor = 'rgba(255,255,255,0.5)';
-                    ripple.style.borderRadius = '50%';
-                    ripple.style.transform = 'scale(0)';
-                    ripple.style.animation = 'rippleEffect 0.6s linear';
-                    ripple.style.width = '30px';
-                    ripple.style.height = '30px';
-                    ripple.style.pointerEvents = 'none';
+                    ripple.style.cssText = `
+                        position: absolute; background: rgba(255,255,255,0.4);
+                        border-radius: 50%; transform: scale(0);
+                        animation: rippleEffect 0.6s linear;
+                        width: 30px; height: 30px; pointer-events: none;
+                    `;
                     const rect = btn.getBoundingClientRect();
-                    const mouseX = e.clientX - rect.left;
-                    const mouseY = e.clientY - rect.top;
-                    ripple.style.left = `${mouseX - 15}px`;
-                    ripple.style.top = `${mouseY - 15}px`;
+                    ripple.style.left = (e.clientX - rect.left - 15) + 'px';
+                    ripple.style.top = (e.clientY - rect.top - 15) + 'px';
                     btn.style.position = 'relative';
                     btn.style.overflow = 'hidden';
                     btn.appendChild(ripple);
