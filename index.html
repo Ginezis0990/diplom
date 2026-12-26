@@ -11,14 +11,39 @@
             box-sizing: border-box;
         }
 
+        :root {
+            --bg-dark: #070b1a;
+            --bg-mid: #0f1738;
+            --glass: rgba(18, 26, 58, 0.55);
+            --glass-border: rgba(120, 160, 255, 0.22);
+            --text-main: #f2f6ff;
+            --text-secondary: #b8c4e6;
+            --accent: #7c5cff;
+            --accent2: #ff4fd8;
+            --accent3: #38bdf8;
+            --pros-color: #6ee7b7;
+            --cons-color: #fca5a5;
+            --pros-title: #34d399;
+            --cons-title: #f87171;
+            --tag-bg: rgba(124, 92, 255, 0.2);
+            --tag-color: #cfc4ff;
+            --input-bg: rgba(12, 18, 42, 0.7);
+            --input-border: rgba(120, 160, 255, 0.3);
+            --modal-bg: #121a3a;
+            --modal-overlay: rgba(3, 6, 18, 0.75);
+            --favorite-color: #fbbf24;
+        }
+
         body {
             font-family: 'Segoe UI', 'Arial', sans-serif;
             max-width: 1200px;
             margin: 0 auto;
             padding: 20px;
-            background-color: #f0f8ff;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
             overflow-x: hidden;
             position: relative;
+            transition: background-color 0.3s, color 0.3s;
         }
 
         .animated-bg {
@@ -27,10 +52,10 @@
             left: 0;
             width: 100%;
             height: 100%;
-            z-index: -2;
-            background: linear-gradient(-45deg, #0f172a, #1e1b4b, #0c4a6e, #1e3a8a);
+            z-index: -3;
+            background: linear-gradient(-45deg, #040714, #0b1230, #1a1147, #062a4a, #2a0f3f);
             background-size: 400% 400%;
-            animation: gradient 15s ease infinite;
+            animation: gradient 18s ease infinite;
         }
 
         @keyframes gradient {
@@ -39,57 +64,73 @@
             100% { background-position: 0% 50%; }
         }
 
-        .parallax-overlay {
+        .aurora {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            opacity: 0.15;
+            inset: -20%;
+            z-index: -2;
             pointer-events: none;
-            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="white"/><circle cx="80" cy="40" r="1.5" fill="white"/><circle cx="45" cy="85" r="2.5" fill="white"/><circle cx="70" cy="10" r="1" fill="white"/><circle cx="10" cy="70" r="1.8" fill="white"/></svg>');
+            background:
+                radial-gradient(circle at 20% 25%, rgba(124, 92, 255, 0.35), transparent 40%),
+                radial-gradient(circle at 80% 20%, rgba(56, 189, 248, 0.25), transparent 42%),
+                radial-gradient(circle at 55% 80%, rgba(255, 79, 216, 0.22), transparent 45%);
+            filter: blur(30px);
+            animation: auroraMove 16s ease-in-out infinite alternate;
+        }
+
+        @keyframes auroraMove {
+            0% { transform: translate3d(0, 0, 0) scale(1); }
+            100% { transform: translate3d(-4%, 3%, 0) scale(1.08); }
+        }
+
+        .stars-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            opacity: 0.25;
+            pointer-events: none;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="1.2" fill="white"/><circle cx="80" cy="40" r="1" fill="white"/><circle cx="45" cy="85" r="1.5" fill="white"/><circle cx="70" cy="10" r="0.8" fill="white"/><circle cx="10" cy="70" r="1" fill="white"/><circle cx="90" cy="75" r="1.2" fill="white"/></svg>');
             background-repeat: repeat;
-            background-size: 60px;
+            background-size: 70px;
         }
 
         .content {
-            background-color: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(2px);
+            background: linear-gradient(160deg, rgba(14, 22, 52, 0.78), rgba(9, 14, 36, 0.85));
+            backdrop-filter: blur(14px);
             padding: 30px;
             border-radius: 28px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
             animation: fadeIn 1s ease-out;
-            border: 1px solid rgba(255,255,255,0.3);
+            border: 1px solid var(--glass-border);
         }
 
         h1 {
-            color: #0f172a;
+            color: var(--text-main);
             text-align: center;
-            font-size: 2.2rem;
+            font-size: 2.4rem;
             margin-bottom: 10px;
-            text-shadow: 2px 2px 8px rgba(0,0,0,0.05);
+            letter-spacing: 0.5px;
+            text-shadow: 0 0 30px rgba(124, 92, 255, 0.5);
         }
 
         .floating {
-            animation: floating 3s ease-in-out infinite;
+            animation: floating 3.5s ease-in-out infinite;
         }
 
         @keyframes floating {
             0% { transform: translateY(0px); }
-            50% { transform: translateY(-8px); }
+            50% { transform: translateY(-7px); }
             100% { transform: translateY(0px); }
         }
 
         .typing-text {
             overflow: hidden;
-            border-right: 2px solid #2563eb;
+            border-right: 2px solid var(--accent3);
             white-space: nowrap;
             margin: 15px auto 25px auto;
             animation: typing 3s steps(30, end), blink-caret 0.75s step-end infinite;
             font-size: 1.3rem;
             text-align: center;
-            color: #1e293b;
+            color: var(--text-secondary);
             font-weight: 500;
         }
 
@@ -100,16 +141,89 @@
 
         @keyframes blink-caret {
             from, to { border-color: transparent; }
-            50% { border-color: #2563eb; }
+            50% { border-color: var(--accent3); }
         }
 
-        .section-title {
-            font-size: 1.8rem;
-            margin: 30px 0 20px 0;
-            padding-bottom: 10px;
-            border-bottom: 3px solid #2563eb;
-            display: inline-block;
-            animation: slideInRight 0.6s ease-out;
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            justify-content: center;
+            margin: 25px 0 15px 0;
+        }
+
+        .search-input {
+            flex: 1 1 260px;
+            max-width: 420px;
+            padding: 12px 18px;
+            border-radius: 50px;
+            border: 2px solid var(--input-border);
+            background: var(--input-bg);
+            color: var(--text-main);
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .search-input::placeholder { color: #8d9bc4; }
+
+        .search-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(124, 92, 255, 0.2);
+        }
+
+        .filter-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            padding: 9px 16px;
+            border-radius: 50px;
+            border: 2px solid var(--input-border);
+            background: rgba(12, 18, 42, 0.6);
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--accent);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            border-color: transparent;
+            color: #fff;
+            box-shadow: 0 8px 20px rgba(124, 92, 255, 0.45);
+        }
+
+        .theme-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 16px;
+            border-radius: 50px;
+            border: 2px solid var(--input-border);
+            background: rgba(12, 18, 42, 0.6);
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--accent3);
+            color: #fff;
+            transform: translateY(-2px);
         }
 
         .cards-grid {
@@ -120,20 +234,35 @@
         }
 
         .platform-card {
-            background: white;
-            border-radius: 20px;
+            background: var(--glass);
+            border-radius: 22px;
             overflow: hidden;
-            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
-            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+            transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1), box-shadow 0.4s, opacity 0.4s, border-color 0.3s;
             opacity: 0;
             transform: translateY(30px);
             animation: cardReveal 0.6s forwards;
-            border: 1px solid rgba(37, 99, 235, 0.2);
+            border: 1px solid var(--glass-border);
+            position: relative;
+            backdrop-filter: blur(10px);
+        }
+
+        .platform-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(124, 92, 255, 0.12), transparent 45%, rgba(255, 79, 216, 0.1));
+            pointer-events: none;
         }
 
         .platform-card:hover {
             transform: translateY(-8px) scale(1.02);
-            box-shadow: 0 25px 40px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 28px 55px rgba(124, 92, 255, 0.28);
+            border-color: rgba(124, 92, 255, 0.55);
+        }
+
+        .platform-card.hidden {
+            display: none;
         }
 
         @keyframes cardReveal {
@@ -148,21 +277,101 @@
             display: flex;
             align-items: center;
             gap: 12px;
-            border-bottom: 2px solid #eef2ff;
+            border-bottom: 2px solid rgba(120, 160, 255, 0.15);
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
         }
 
         .card-header h3 {
-            font-size: 1.7rem;
+            font-size: 1.6rem;
             font-weight: 700;
             margin: 0;
+            color: var(--text-main);
         }
 
         .icon {
-            font-size: 2.2rem;
+            font-size: 2.1rem;
+            filter: drop-shadow(0 0 10px rgba(124, 92, 255, 0.5));
+        }
+
+        .card-actions {
+            margin-left: auto;
+            display: flex;
+            gap: 6px;
+        }
+
+        .icon-btn {
+            background: rgba(10, 16, 40, 0.6);
+            border: 2px solid var(--input-border);
+            border-radius: 50%;
+            width: 38px;
+            height: 38px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.25s;
+            color: var(--text-secondary);
+        }
+
+        .icon-btn:hover {
+            border-color: var(--accent2);
+            transform: scale(1.12);
+            color: #fff;
+        }
+
+        .icon-btn.fav-active {
+            background: var(--favorite-color);
+            border-color: var(--favorite-color);
+            color: #1a1300;
+        }
+
+        .icon-btn.compare-active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
+            box-shadow: 0 0 14px rgba(124, 92, 255, 0.7);
         }
 
         .card-body {
             padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .tag {
+            font-size: 0.72rem;
+            font-weight: 700;
+            background: var(--tag-bg);
+            color: var(--tag-color);
+            padding: 4px 10px;
+            border-radius: 20px;
+            letter-spacing: 0.3px;
+            border: 1px solid rgba(124, 92, 255, 0.35);
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.9rem;
+            color: var(--favorite-color);
+            margin-bottom: 10px;
+        }
+
+        .rating .score {
+            color: var(--text-secondary);
+            font-weight: 600;
+            margin-left: 6px;
         }
 
         .pros, .cons {
@@ -172,72 +381,55 @@
 
         .pros li, .cons li {
             margin: 8px 0;
-            line-height: 1.4;
+            line-height: 1.45;
         }
 
         .pros li {
-            color: #065f46;
+            color: var(--pros-color);
             list-style-type: '✅ ';
         }
 
         .cons li {
-            color: #991b1b;
+            color: var(--cons-color);
             list-style-type: '❌ ';
         }
 
         .pros-title, .cons-title {
             font-weight: bold;
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             margin-bottom: 8px;
         }
 
-        .pros-title { color: #047857; }
-        .cons-title { color: #dc2626; }
+        .pros-title { color: var(--pros-title); }
+        .cons-title { color: var(--cons-title); }
 
         .visit-link {
             display: inline-block;
             margin-top: 15px;
-            background: #2563eb;
-            color: white;
-            padding: 8px 18px;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            color: #fff;
+            padding: 9px 20px;
             border-radius: 40px;
             text-decoration: none;
-            font-weight: 600;
+            font-weight: 700;
             transition: all 0.3s;
             font-size: 0.9rem;
+            box-shadow: 0 8px 18px rgba(124, 92, 255, 0.35);
         }
 
         .visit-link:hover {
-            background: #1d4ed8;
-            transform: translateX(5px);
-            box-shadow: 0 6px 14px rgba(37, 99, 235, 0.4);
-        }
-
-        .list-item {
-            opacity: 0;
-            transform: translateX(-20px);
-            animation: slideInRight 0.5s forwards;
-            margin: 8px 0;
-        }
-
-        .list-item:nth-child(1) { animation-delay: 0.1s; }
-        .list-item:nth-child(2) { animation-delay: 0.3s; }
-        .list-item:nth-child(3) { animation-delay: 0.5s; }
-        .list-item:nth-child(4) { animation-delay: 0.7s; }
-
-        @keyframes slideInRight {
-            from { opacity: 0; transform: translateX(-20px); }
-            to { opacity: 1; transform: translateX(0); }
+            transform: translateX(5px) translateY(-2px);
+            box-shadow: 0 12px 26px rgba(255, 79, 216, 0.45);
         }
 
         .button {
             display: inline-block;
-            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
             color: white;
-            padding: 12px 28px;
+            padding: 13px 28px;
             text-decoration: none;
             border-radius: 50px;
-            font-weight: bold;
+            font-weight: 700;
             margin: 25px 10px 10px 0;
             transition: all 0.3s;
             position: relative;
@@ -245,35 +437,25 @@
             border: none;
             cursor: pointer;
             font-size: 1rem;
+            box-shadow: 0 10px 24px rgba(124, 92, 255, 0.35);
         }
 
         .button:hover {
             transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
-            background: linear-gradient(135deg, #1d4ed8, #6d28d9);
+            box-shadow: 0 14px 30px rgba(255, 79, 216, 0.45);
         }
 
         .button:active {
             transform: translateY(-1px);
         }
 
-        .bounce-in {
-            animation: bounceIn 0.8s;
-            display: inline-block;
-        }
-
-        @keyframes bounceIn {
-            0% { transform: scale(0.3); opacity: 0; }
-            50% { transform: scale(1.05); }
-            100% { transform: scale(1); opacity: 1; }
-        }
-
         .footer-thanks {
             text-align: center;
             margin-top: 40px;
             padding-top: 20px;
-            border-top: 1px dashed #cbd5e1;
-            font-size: 1.1rem;
+            border-top: 1px dashed rgba(120, 160, 255, 0.3);
+            font-size: 1.05rem;
+            color: var(--text-secondary);
         }
 
         @keyframes fadeIn {
@@ -281,33 +463,206 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
+        .scroll-top-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            color: #fff;
+            border: none;
+            font-size: 1.3rem;
+            cursor: pointer;
+            box-shadow: 0 8px 22px rgba(124, 92, 255, 0.55);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s, transform 0.3s;
+            z-index: 100;
+        }
+
+        .scroll-top-btn.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .scroll-top-btn:hover {
+            transform: translateY(-4px);
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: var(--modal-overlay);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 200;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal {
+            background: var(--modal-bg);
+            color: var(--text-main);
+            border-radius: 24px;
+            max-width: 900px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 30px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.65);
+            transform: scale(0.9);
+            transition: transform 0.3s;
+            border: 1px solid var(--glass-border);
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h2 { font-size: 1.6rem; }
+
+        .modal-close {
+            background: transparent;
+            border: 2px solid var(--input-border);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: all 0.25s;
+        }
+
+        .modal-close:hover {
+            border-color: var(--cons-title);
+            color: var(--cons-title);
+        }
+
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+
+        .compare-table th, .compare-table td {
+            padding: 12px 14px;
+            border-bottom: 1px solid rgba(120, 160, 255, 0.18);
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .compare-table th {
+            background: var(--tag-bg);
+            color: var(--tag-color);
+            font-weight: 700;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            display: none;
+        }
+
+        .empty-state.visible { display: block; }
+
+        .dynamic-advice {
+            background: rgba(251, 191, 36, 0.12) !important;
+            border-left: 5px solid #fbbf24 !important;
+            color: var(--text-main) !important;
+            padding: 18px;
+            border-radius: 16px;
+            margin-top: 20px;
+        }
+
+        .dynamic-advice button {
+            background: #ef4444;
+            color: #fff;
+            border: none;
+            border-radius: 40px;
+            padding: 6px 14px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
         @media (max-width: 720px) {
             .content { padding: 18px; }
-            h1 { font-size: 1.7rem; }
+            h1 { font-size: 1.6rem; }
             .typing-text { font-size: 1rem; white-space: normal; border-right: none; animation: none; text-align: center; }
+            .card-header h3 { font-size: 1.35rem; }
+            .toolbar { flex-direction: column; align-items: stretch; }
+            .search-input { max-width: none; }
+            .filter-group { justify-content: center; }
+            .scroll-top-btn { bottom: 20px; right: 20px; width: 44px; height: 44px; }
+            .modal { padding: 20px; }
+            .compare-table { font-size: 0.85rem; }
         }
     </style>
 </head>
 <body>
     <div class="animated-bg"></div>
-    <div class="parallax-overlay"></div>
+    <div class="aurora"></div>
+    <div class="stars-overlay"></div>
 
     <div class="content">
-        <h1 class="floating">💻 дипломная работа Белова Артема</h1>
+        <h1 class="floating">💻 Дипломная работа Белова Артема</h1>
         <div class="typing-text">CodePen · GitHub · Figma · StackBlitz</div>
 
-        <p style="text-align: center; font-size: 1.05rem; margin-bottom: 15px;">
+        <p style="text-align: center; font-size: 1.05rem; margin-bottom: 15px; color: var(--text-secondary);">
             🌟 Лучшие инструменты для разработки, дизайна и совместной работы. 
             Сравни плюсы и минусы и выбирай подходящий сервис.
         </p>
 
-        <div class="cards-grid">
-            <div class="platform-card" style="animation-delay: 0.1s;">
+        <div class="toolbar">
+            <input type="text" id="searchInput" class="search-input" placeholder="🔍 Поиск по названию или описанию...">
+            <div class="filter-group">
+                <button class="filter-btn active" data-filter="all">Все</button>
+                <button class="filter-btn" data-filter="free">Бесплатно</button>
+                <button class="filter-btn" data-filter="code">Код</button>
+                <button class="filter-btn" data-filter="design">Дизайн</button>
+                <button class="filter-btn" data-filter="favorites">⭐ Избранное</button>
+            </div>
+            <button class="theme-toggle" id="themeToggle">☀️ Светлая тема</button>
+        </div>
+
+        <div class="cards-grid" id="cardsGrid">
+            <div class="platform-card" data-name="CodePen" data-tags="code,free" style="animation-delay: 0.1s;">
                 <div class="card-header">
                     <span class="icon">🖌️</span>
                     <h3>CodePen</h3>
+                    <div class="card-actions">
+                        <button class="icon-btn fav-btn" title="В избранное" data-name="CodePen">☆</button>
+                        <button class="icon-btn compare-btn" title="Сравнить" data-name="CodePen">⇄</button>
+                    </div>
                 </div>
                 <div class="card-body">
+                    <div class="tags">
+                        <span class="tag">#Frontend</span>
+                        <span class="tag">#Прототипы</span>
+                        <span class="tag">#Бесплатно</span>
+                    </div>
+                    <div class="rating">
+                        <span class="stars">★★★★☆</span>
+                        <span class="score">4.2 / 5</span>
+                    </div>
                     <div class="pros">
                         <div class="pros-title">✅ Плюсы:</div>
                         <li>Мгновенный просмотр HTML/CSS/JS в реальном времени</li>
@@ -321,16 +676,29 @@
                         <li>Сложно работать с несколькими файлами/папками</li>
                         <li>Нет полноценного бэкенда или серверной логики</li>
                     </div>
-                    <a href="https://codepen.io" target="_blank" class="visit-link">🌐 Перейти на CodePen →</a>
+                    <a href="https://codepen.io" target="_blank" rel="noopener noreferrer" class="visit-link">🌐 Перейти на CodePen →</a>
                 </div>
             </div>
 
-            <div class="platform-card" style="animation-delay: 0.2s;">
+            <div class="platform-card" data-name="GitHub" data-tags="code,free" style="animation-delay: 0.2s;">
                 <div class="card-header">
                     <span class="icon">🐙</span>
                     <h3>GitHub</h3>
+                    <div class="card-actions">
+                        <button class="icon-btn fav-btn" title="В избранное" data-name="GitHub">☆</button>
+                        <button class="icon-btn compare-btn" title="Сравнить" data-name="GitHub">⇄</button>
+                    </div>
                 </div>
                 <div class="card-body">
+                    <div class="tags">
+                        <span class="tag">#Git</span>
+                        <span class="tag">#OpenSource</span>
+                        <span class="tag">#Команда</span>
+                    </div>
+                    <div class="rating">
+                        <span class="stars">★★★★★</span>
+                        <span class="score">4.8 / 5</span>
+                    </div>
                     <div class="pros">
                         <div class="pros-title">✅ Плюсы:</div>
                         <li>Система контроля версий Git + мощный хостинг репозиториев</li>
@@ -341,19 +709,32 @@
                     <div class="cons">
                         <div class="cons-title">❌ Минусы:</div>
                         <li>Порог вхождения для новичков (консоль, команды Git)</li>
-                        <li>Приватные репозитории с командами требуют платы</li>
+                        <li>Приватные репозитории с расширенными правами доступа платные</li>
                         <li>Иногда медленная работа веб-интерфейса с большими файлами</li>
                     </div>
-                    <a href="https://github.com" target="_blank" class="visit-link">🌐 Перейти на GitHub →</a>
+                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="visit-link">🌐 Перейти на GitHub →</a>
                 </div>
             </div>
 
-            <div class="platform-card" style="animation-delay: 0.3s;">
+            <div class="platform-card" data-name="Figma" data-tags="design,free" style="animation-delay: 0.3s;">
                 <div class="card-header">
                     <span class="icon">🎨</span>
                     <h3>Figma</h3>
+                    <div class="card-actions">
+                        <button class="icon-btn fav-btn" title="В избранное" data-name="Figma">☆</button>
+                        <button class="icon-btn compare-btn" title="Сравнить" data-name="Figma">⇄</button>
+                    </div>
                 </div>
                 <div class="card-body">
+                    <div class="tags">
+                        <span class="tag">#UI/UX</span>
+                        <span class="tag">#Дизайн</span>
+                        <span class="tag">#Совместная работа</span>
+                    </div>
+                    <div class="rating">
+                        <span class="stars">★★★★★</span>
+                        <span class="score">4.9 / 5</span>
+                    </div>
                     <div class="pros">
                         <div class="pros-title">✅ Плюсы:</div>
                         <li>Лучший инструмент для UI/UX и прототипирования</li>
@@ -371,12 +752,25 @@
                 </div>
             </div>
 
-            <div class="platform-card" style="animation-delay: 0.4s;">
+            <div class="platform-card" data-name="StackBlitz" data-tags="code,free" style="animation-delay: 0.4s;">
                 <div class="card-header">
                     <span class="icon">⚡</span>
                     <h3>StackBlitz</h3>
+                    <div class="card-actions">
+                        <button class="icon-btn fav-btn" title="В избранное" data-name="StackBlitz">☆</button>
+                        <button class="icon-btn compare-btn" title="Сравнить" data-name="StackBlitz">⇄</button>
+                    </div>
                 </div>
                 <div class="card-body">
+                    <div class="tags">
+                        <span class="tag">#IDE</span>
+                        <span class="tag">#Node.js</span>
+                        <span class="tag">#Фреймворки</span>
+                    </div>
+                    <div class="rating">
+                        <span class="stars">★★★★☆</span>
+                        <span class="score">4.5 / 5</span>
+                    </div>
                     <div class="pros">
                         <div class="pros-title">✅ Плюсы:</div>
                         <li>Полноценная IDE в браузере с WebContainers (Node.js, npm)</li>
@@ -390,67 +784,257 @@
                         <li>Потребляет больше ресурсов браузера, чем обычный редактор</li>
                         <li>Бесплатный тариф имеет ограничения по числу проектов</li>
                     </div>
-                    <a href="https://stackblitz.com" target="_blank" class="visit-link">🌐 Перейти на StackBlitz →</a>
+                    <a href="https://stackblitz.com" target="_blank" rel="noopener noreferrer" class="visit-link">🌐 Перейти на StackBlitz →</a>
                 </div>
             </div>
         </div>
 
+        <div class="empty-state" id="emptyState">😕 Ничего не найдено. Попробуй изменить запрос или фильтр.</div>
+
         <div style="display: flex; flex-wrap: wrap; gap: 15px; align-items: center;">
-            <a href="page2.html" class="button">📄 Перейти на вторую страницу </a>
-            <a href="#" class="button" id="showThanksBtn" style="background: linear-gradient(135deg, #0891b2, #4f46e5);">🎉 </a>
+            <a href="page2.html" class="button">📄 Перейти на вторую страницу</a>
+            <button class="button" id="compareBtn">⚖️ Сравнить выбранные</button>
+            <button class="button" id="showThanksBtn">🎉 Совет</button>
         </div>
 
         <div class="footer-thanks">
-            <p class="bounce-in"><strong>✨ Спасибо за внимание! Выбирай инструмент под свои задачи ✨</strong></p>
+            <p><strong>✨ Спасибо за внимание! Выбирай инструмент под свои задачи ✨</strong></p>
             <p style="font-size: 0.85rem; margin-top: 15px;">⭐ CodePen — для быстрых прототипов, GitHub — для кода и команды, Figma — для дизайна, StackBlitz — для полноценных веб-приложений.</p>
+            <p style="font-size: 0.8rem; margin-top: 12px; opacity: 0.7;">Дипломная работа Белова Артема · 2025</p>
         </div>
     </div>
 
+    <div class="modal-overlay" id="compareModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>⚖️ Сравнение инструментов</h2>
+                <button class="modal-close" id="closeModal">✕</button>
+            </div>
+            <div id="compareContent"></div>
+        </div>
+    </div>
+
+    <button class="scroll-top-btn" id="scrollTopBtn" title="Наверх">↑</button>
+
     <script>
         document.addEventListener('mousemove', function(e) {
-            const bg = document.querySelector('.animated-bg');
-            const overlay = document.querySelector('.parallax-overlay');
+            const aurora = document.querySelector('.aurora');
             const x = e.clientX / window.innerWidth;
             const y = e.clientY / window.innerHeight;
-            if(bg) bg.style.transform = `translate(${x * 8}px, ${y * 8}px)`;
-            if(overlay) overlay.style.transform = `translate(${x * 12}px, ${y * 12}px)`;
+            if (aurora) aurora.style.transform = `translate(${x * 10}px, ${y * 10}px)`;
         });
 
         document.addEventListener('DOMContentLoaded', function() {
-            const animatedElements = document.querySelectorAll('.list-item, .platform-card, .bounce-in, .section-title');
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.style.animationPlayState = 'running';
-                        if(entry.target.classList.contains('platform-card')) {
-                            entry.target.style.opacity = '1';
-                            entry.target.style.transform = 'translateY(0)';
-                        }
+            const cards = Array.from(document.querySelectorAll('.platform-card'));
+            const searchInput = document.getElementById('searchInput');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const emptyState = document.getElementById('emptyState');
+            const themeToggle = document.getElementById('themeToggle');
+            const compareBtn = document.getElementById('compareBtn');
+            const compareModal = document.getElementById('compareModal');
+            const compareContent = document.getElementById('compareContent');
+            const closeModal = document.getElementById('closeModal');
+            const scrollTopBtn = document.getElementById('scrollTopBtn');
+
+            let activeFilter = 'all';
+            let searchQuery = '';
+            const selectedForCompare = new Set();
+            let favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+
+            function renderFavorites() {
+                document.querySelectorAll('.fav-btn').forEach(btn => {
+                    const name = btn.dataset.name;
+                    if (favorites.includes(name)) {
+                        btn.classList.add('fav-active');
+                        btn.textContent = '★';
+                    } else {
+                        btn.classList.remove('fav-active');
+                        btn.textContent = '☆';
                     }
                 });
-            }, { threshold: 0.1, rootMargin: "0px 0px -10px 0px" });
-            animatedElements.forEach(el => observer.observe(el));
+            }
+
+            document.querySelectorAll('.fav-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const name = btn.dataset.name;
+                    if (favorites.includes(name)) {
+                        favorites = favorites.filter(f => f !== name);
+                    } else {
+                        favorites.push(name);
+                    }
+                    localStorage.setItem('favorites', JSON.stringify(favorites));
+                    renderFavorites();
+                    applyFilters();
+                });
+            });
+
+            renderFavorites();
+
+            document.querySelectorAll('.compare-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const name = btn.dataset.name;
+                    if (selectedForCompare.has(name)) {
+                        selectedForCompare.delete(name);
+                        btn.classList.remove('compare-active');
+                    } else {
+                        if (selectedForCompare.size >= 3) {
+                            alert('Можно выбрать не более 3 инструментов для сравнения.');
+                            return;
+                        }
+                        selectedForCompare.add(name);
+                        btn.classList.add('compare-active');
+                    }
+                });
+            });
+
+            compareBtn.addEventListener('click', () => {
+                if (selectedForCompare.size < 2) {
+                    alert('Выберите минимум 2 инструмента (нажмите ⇄ на карточках).');
+                    return;
+                }
+                const names = Array.from(selectedForCompare);
+                const data = {
+                    'CodePen': {
+                        tags: ['#Frontend', '#Прототипы', '#Бесплатно'],
+                        rating: '4.2 / 5',
+                        pros: 'Мгновенный просмотр, сообщество, работа в браузере',
+                        cons: 'Ограничения бесплатной версии, нет бэкенда',
+                        link: 'https://codepen.io'
+                    },
+                    'GitHub': {
+                        tags: ['#Git', '#OpenSource', '#Команда'],
+                        rating: '4.8 / 5',
+                        pros: 'Контроль версий, Actions/Pages/Codespaces, комьюнити',
+                        cons: 'Порог вхождения, платные приватные команды',
+                        link: 'https://github.com'
+                    },
+                    'Figma': {
+                        tags: ['#UI/UX', '#Дизайн', '#Совместная работа'],
+                        rating: '4.9 / 5',
+                        pros: 'UI/UX, совместная работа в реальном времени, кроссплатформенность',
+                        cons: 'Не для кода, сложная навигация для новичков',
+                        link: 'https://figma.com'
+                    },
+                    'StackBlitz': {
+                        tags: ['#IDE', '#Node.js', '#Фреймворки'],
+                        rating: '4.5 / 5',
+                        pros: 'IDE в браузере, WebContainers, интеграция с GitHub',
+                        cons: 'Ресурсоёмкость, ограничения бесплатного тарифа',
+                        link: 'https://stackblitz.com'
+                    }
+                };
+
+                let html = '<table class="compare-table"><thead><tr><th>Характеристика</th>';
+                names.forEach(n => html += `<th>${n}</th>`);
+                html += '</tr></thead><tbody>';
+
+                html += '<tr><td><strong>Теги</strong></td>';
+                names.forEach(n => html += `<td>${data[n].tags.join(', ')}</td>`);
+                html += '</tr>';
+
+                html += '<tr><td><strong>Рейтинг</strong></td>';
+                names.forEach(n => html += `<td>⭐ ${data[n].rating}</td>`);
+                html += '</tr>';
+
+                html += '<tr><td><strong>Плюсы</strong></td>';
+                names.forEach(n => html += `<td>${data[n].pros}</td>`);
+                html += '</tr>';
+
+                html += '<tr><td><strong>Минусы</strong></td>';
+                names.forEach(n => html += `<td>${data[n].cons}</td>`);
+                html += '</tr>';
+
+                html += '<tr><td><strong>Ссылка</strong></td>';
+                names.forEach(n => html += `<td><a href="${data[n].link}" target="_blank" rel="noopener noreferrer" class="visit-link">Перейти →</a></td>`);
+                html += '</tr>';
+
+                html += '</tbody></table>';
+                compareContent.innerHTML = html;
+                compareModal.classList.add('active');
+            });
+
+            closeModal.addEventListener('click', () => compareModal.classList.remove('active'));
+            compareModal.addEventListener('click', (e) => {
+                if (e.target === compareModal) compareModal.classList.remove('active');
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') compareModal.classList.remove('active');
+            });
+
+            function applyFilters() {
+                let visibleCount = 0;
+                cards.forEach(card => {
+                    const name = card.dataset.name.toLowerCase();
+                    const tags = card.dataset.tags.split(',');
+                    const text = card.textContent.toLowerCase();
+                    const matchesSearch = !searchQuery || name.includes(searchQuery) || text.includes(searchQuery);
+                    let matchesFilter = true;
+
+                    if (activeFilter === 'free') matchesFilter = tags.includes('free');
+                    else if (activeFilter === 'code') matchesFilter = tags.includes('code');
+                    else if (activeFilter === 'design') matchesFilter = tags.includes('design');
+                    else if (activeFilter === 'favorites') matchesFilter = favorites.includes(card.dataset.name);
+
+                    if (matchesSearch && matchesFilter) {
+                        card.classList.remove('hidden');
+                        visibleCount++;
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+                emptyState.classList.toggle('visible', visibleCount === 0);
+            }
+
+            searchInput.addEventListener('input', (e) => {
+                searchQuery = e.target.value.trim().toLowerCase();
+                applyFilters();
+            });
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    activeFilter = btn.dataset.filter;
+                    applyFilters();
+                });
+            });
+
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'light') {
+                document.body.classList.add('light-theme');
+                themeToggle.textContent = '🌙 Тёмная тема';
+            }
+
+            themeToggle.addEventListener('click', () => {
+                document.body.classList.toggle('light-theme');
+                const isLight = document.body.classList.contains('light-theme');
+                themeToggle.textContent = isLight ? '🌙 Тёмная тема' : '☀️ Светлая тема';
+                localStorage.setItem('theme', isLight ? 'light' : 'dark');
+            });
+
+            window.addEventListener('scroll', () => {
+                scrollTopBtn.classList.toggle('visible', window.scrollY > 300);
+            });
+
+            scrollTopBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
 
             const thanksBtn = document.getElementById('showThanksBtn');
-            if(thanksBtn) {
+            if (thanksBtn) {
                 thanksBtn.addEventListener('click', (e) => {
                     e.preventDefault();
                     const adviceBox = document.createElement('div');
-                    adviceBox.className = 'platform-card';
-                    adviceBox.style.padding = '16px';
-                    adviceBox.style.marginTop = '20px';
-                    adviceBox.style.backgroundColor = '#fef9e3';
-                    adviceBox.style.borderLeft = '5px solid #f59e0b';
+                    adviceBox.className = 'platform-card dynamic-advice';
                     adviceBox.innerHTML = `
                         <strong>💡 Совет от профи:</strong><br>
                         Используй <b>StackBlitz</b> для тестирования фреймворков, <b>CodePen</b> для маленьких сниппетов, 
                         храни код на <b>GitHub</b>, а дизайн делай в <b>Figma</b> — идеальный стек современного разработчика!
                         <br><br>
-                        <button id="closeAdvice" style="background:#ef4444; color:white; border:none; border-radius:40px; padding:6px 14px; cursor:pointer;">Закрыть</button>
+                        <button id="closeAdvice">Закрыть</button>
                     `;
                     const existing = document.querySelector('.dynamic-advice');
-                    if(existing) existing.remove();
-                    adviceBox.classList.add('dynamic-advice');
+                    if (existing) existing.remove();
                     const footer = document.querySelector('.footer-thanks');
                     footer.parentNode.insertBefore(adviceBox, footer);
                     document.getElementById('closeAdvice')?.addEventListener('click', () => adviceBox.remove());
@@ -460,7 +1044,7 @@
             const buttons = document.querySelectorAll('.button');
             buttons.forEach(btn => {
                 btn.addEventListener('click', (e) => {
-                    if(btn.id === 'showThanksBtn') return;
+                    if (btn.id === 'showThanksBtn' || btn.id === 'compareBtn') return;
                     const ripple = document.createElement('span');
                     ripple.style.position = 'absolute';
                     ripple.style.backgroundColor = 'rgba(255,255,255,0.5)';
@@ -471,10 +1055,8 @@
                     ripple.style.height = '30px';
                     ripple.style.pointerEvents = 'none';
                     const rect = btn.getBoundingClientRect();
-                    const mouseX = e.clientX - rect.left;
-                    const mouseY = e.clientY - rect.top;
-                    ripple.style.left = `${mouseX - 15}px`;
-                    ripple.style.top = `${mouseY - 15}px`;
+                    ripple.style.left = `${e.clientX - rect.left - 15}px`;
+                    ripple.style.top = `${e.clientY - rect.top - 15}px`;
                     btn.style.position = 'relative';
                     btn.style.overflow = 'hidden';
                     btn.appendChild(ripple);
